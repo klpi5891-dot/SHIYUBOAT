@@ -305,6 +305,22 @@ input:focus{border-color:var(--ac)}
 .pg-in>:nth-child(2){animation-delay:60ms}.pg-in>:nth-child(3){animation-delay:120ms}
 #pageCtl.pg-in{animation:fadein .35s backwards}
 @media(prefers-reduced-motion:reduce){#tx{display:none!important}.pg-in>*,#pageCtl.pg-in{animation:none}}
+/* ---- หน้าไฟ LED ---- */
+.lpv{display:grid;place-items:center;height:150px}
+.lpv i{width:96px;height:96px;border-radius:50%;border:2px solid var(--bd);transition:opacity .2s,box-shadow .2s}
+.lpv i.rb{border-color:transparent;background:conic-gradient(#f33,#fd2,#3f6,#2df,#36f,#f3d,#f33);box-shadow:0 0 40px 8px #f3d;animation:lhue 6s linear infinite}
+@keyframes lhue{to{filter:hue-rotate(360deg)}}
+.lsw{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:10px 6px 14px}
+.lsw>*{position:relative;display:block;width:100%;aspect-ratio:1;margin:0;padding:0;border-radius:50%;border:2px solid var(--bd);cursor:pointer;transition:box-shadow .15s}
+.cus{display:grid!important;place-items:center;background:var(--btn);color:var(--mu);font-size:22px;font-weight:800;overflow:hidden}
+.cus input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.lsw .on,.lrow .on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ac)}
+.lrow{display:flex;gap:10px;margin-bottom:8px}.lrow button{flex:1;padding:10px;border-radius:999px;border:0;color:var(--ink);font-weight:800}
+#lrb{background:linear-gradient(90deg,#ff3b3b,#ffb02e,#f4e22b,#37d67a,#2ec7ff,#7a5cff,#ff4fd8)}
+#loff{background:var(--btn);color:var(--tx)}
+#lbr{padding:0;border:0;background:transparent;accent-color:var(--ac);height:30px;margin:0}
+.lbl b{color:var(--tx)}
+@media(prefers-reduced-motion:reduce){.lpv i.rb{animation:none}}
 </style>
 </head>
 <body>
@@ -343,6 +359,7 @@ input:focus{border-color:var(--ac)}
       <button class="tile" data-go="sch"><span class="ti">⏰</span><b>ตั้งเวลา</b><small id="tSch">0 รายการ</small></button>
       <button class="tile" data-go="sol"><span class="ti">☀️</span><b>ระดับพลังงานโซล่าเซลล์</b><small id="tSol">ยังไม่มีข้อมูล</small></button>
       <div class="tile bt" id="batTile"><div id="wlv" class="wlv"><i class="wv"></i><i class="wv w2"></i></div><div class="tp"><b id="bPct">--</b><small>แบตเตอรี่</small></div></div>
+      <button class="tile" data-go="led"><span class="ti">💡</span><b>ไฟ LED บนบอร์ด</b><small id="tLed">ยังไม่ได้ตั้งค่า</small></button>
     </div>
   </div>
 
@@ -402,6 +419,19 @@ input:focus{border-color:var(--ac)}
     <div class="sh"><h2>กราฟกำลังไฟ (W)</h2><div id="rng" class="rng"><button data-m="15">15 นาที</button><button data-m="60" class="on">1 ชม.</button><button data-m="360">6 ชม.</button></div></div>
     <div id="solChart" class="chart"></div>
     <div class="lg"><span><i style="background:var(--ac)"></i>Input (โซลาร์)</span><span><i style="background:#ffa24a"></i>Output (ใช้งาน)</span></div>
+  </div>
+</div>
+<div id="pageLed" style="display:none">
+  <div class="card">
+    <div class="top"><button class="bkb" data-back>&larr; กลับ</button><h1>ไฟ LED บนบอร์ด</h1><span></span></div>
+    <div class="lpv"><i id="lpv"></i></div>
+    <div id="lname" class="mu" style="text-align:center;margin-bottom:12px">แดง</div>
+    <div id="lsw" class="lsw"><label id="lcus" class="cus" title="เลือกสีเอง">+<input id="lcol" type="color" value="#ff7a00"></label></div>
+    <div class="lrow"><button id="lrb">🌈 สีรุ้ง</button><button id="loff">⏻ ปิดไฟ</button></div>
+    <label class="lbl" for="lbr">ความสว่าง <b id="lbv">50%</b></label>
+    <input id="lbr" type="range" min="0" max="100" value="50">
+    <button id="lok" class="pri" style="width:100%;margin-top:14px">ยืนยัน</button>
+    <div class="mu" style="text-align:center;margin-top:10px">เลือกสีแล้วกด “ยืนยัน” จึงจะส่งไปที่บอร์ด · หลังยืนยันแล้วลากปรับความสว่างได้ทันที</div>
   </div>
 </div>
 <div id="scrim" class="scrim"></div>
@@ -644,7 +674,7 @@ function connect() {
   c.on('connect', () => {
     if (c !== client) return;
     fails = 0; setConn('on');
-    c.subscribe(['boat/state', 'boat/sched', 'boat/event', 'boat/solar'], (err, granted) => {
+    c.subscribe(['boat/state', 'boat/sched', 'boat/event', 'boat/solar', 'boat/led'], (err, granted) => {
       if (err || (granted && granted.some(g => g.qos === 128))) toast('โบรกเกอร์ไม่อนุญาตให้ติดตามหัวข้อ boat/* ตรวจว่าผู้ใช้มีสิทธิ์ Publish and Subscribe');
     });
   });
@@ -663,6 +693,7 @@ function connect() {
     let d; try { d = JSON.parse(msg.toString()); } catch (e) { return; }
     if (topic === 'boat/solar') { solar = d; solarAt = Date.now(); renderSolar(); pushHist(); }
     else if (topic === 'boat/state') setBoat(d);
+    else if (topic === 'boat/led') ledIn(d);
     else if (topic === 'boat/sched') { sched = Array.isArray(d) ? d : []; renderList(); }
     else if (topic === 'boat/event') {
       const who = d.src === 'schedule' ? 'ตามเวลา' : 'กดเอง';
@@ -933,7 +964,7 @@ function showPageNow(p) {
   if (p === 'ctl') ctlScale();
   $('pageLog').style.display = p === 'log' ? '' : 'none';
   if (p === 'log') { clearTimeout(popT); $('pop').classList.remove('show'); $('bell').classList.remove('ring', 'unread'); }
-  ['sch', 'sol'].forEach(k => { $('page' + k[0].toUpperCase() + k.slice(1)).style.display = p === k ? '' : 'none'; });
+  ['sch', 'sol', 'led'].forEach(k => { $('page' + k[0].toUpperCase() + k.slice(1)).style.display = p === k ? '' : 'none'; });
   if (p === 'main') batStart(); else batStop();
   if (p === 'sol') drawSolChart();
   $('gtop').style.display = p === 'ctl' ? 'none' : ''; fdPage = p; fdShow();
@@ -942,7 +973,7 @@ function showPageNow(p) {
 // ---- เปลี่ยนหน้าแบบแผ่นเฉียงกวาดผ่านจอ (สไตล์ ZZZ) ----
 var curPage = 'main', txBusy = false, txTarget = 'main';
 (function () { const t = document.createElement('div'); t.id = 'tx'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = '<div class="p"><div class="h t"></div><div class="h b"></div><div class="cap"></div></div><div class="band"><span></span></div>'; t.querySelector('.cap').textContent = document.title; document.body.appendChild(t); })();
-var TXL = { main: 'HOME', ctl: 'BOAT CONTROL', log: 'ACTIVITY LOG', sch: 'SCHEDULE', sol: 'SOLAR POWER' }, PGID = { main: 'pageMain', ctl: 'pageCtl', log: 'pageLog', sch: 'pageSch', sol: 'pageSol' };
+var TXL = { main: 'HOME', ctl: 'BOAT CONTROL', log: 'ACTIVITY LOG', sch: 'SCHEDULE', sol: 'SOLAR POWER', led: 'LED LIGHT' }, PGID = { main: 'pageMain', ctl: 'pageCtl', log: 'pageLog', sch: 'pageSch', sol: 'pageSol', led: 'pageLed' };
 function showPage(p) {
   const tx = document.getElementById('tx');
   if (txBusy) { txTarget = p; return; }
@@ -1041,7 +1072,7 @@ var fdT = 0, fdPage = 'main';
 function fdShow() {
   const g = $('gtop'); if (!g) return;
   g.classList.remove('fd'); clearTimeout(fdT);
-  fdT = setTimeout(() => { if ((fdPage === 'sch' || fdPage === 'sol') && !$('drawer').classList.contains('open')) g.classList.add('fd'); }, 3000);
+  fdT = setTimeout(() => { if ((fdPage === 'sch' || fdPage === 'sol' || fdPage === 'led') && !$('drawer').classList.contains('open')) g.classList.add('fd'); }, 3000);
 }
 document.addEventListener('pointerdown', fdShow, true);
 // ---- เก็บค่าตั้งค่าให้แน่นอนขึ้น: localStorage + IndexedDB สำรอง + ขอพื้นที่แบบถาวร + แจ้งเตือนถ้าเก็บไม่ได้ ----
@@ -1057,6 +1088,53 @@ function saveCheck() {
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 idbGet('cfg').then(c => { if (c && c.host && !cfg.host) { cfg = c; try { localStorage.setItem('cfg', JSON.stringify(cfg)); } catch (e) {} showSetupHint(); connect(); } }).catch(() => {});
 idbGet('prof').then(p => { if (p && (p.name || p.img) && !prof.name && !prof.img) { prof = p; renderProf(); } }).catch(() => {});
+// ---- ไฟ LED บนบอร์ด (หัวข้อ boat/led) ----
+// payload: {"m":"solid","r":255,"g":0,"b":0,"br":50} หรือ {"m":"rainbow","br":50}  (br = ความสว่าง 0–100)
+const LP = [['แดง', '#ff0000'], ['ส้ม', '#ff7a00'], ['เหลือง', '#ffd000'], ['เขียว', '#00ff40'], ['ฟ้า', '#00d5ff'], ['น้ำเงิน', '#0040ff'], ['ม่วง', '#a020ff'], ['ชมพู', '#ff2f92'], ['ขาว', '#ffffff']];
+let led = { m: 'solid', c: '#ff0000', br: 50 }, ledApplied = null, ledLast = 0, ledOwn = 0;
+const lsw = $('lsw');
+LP.forEach(([n, c]) => { const b = document.createElement('button'); b.dataset.c = c; b.title = n; b.setAttribute('aria-label', n); b.style.background = c; b.onclick = () => { led.m = 'solid'; led.c = c; ledRender(); }; $('lcus').before(b); });
+const ledName = p => p.m === 'rainbow' ? 'สีรุ้ง' : p.c === '#000000' ? 'ปิดไฟ' : (LP.find(x => x[1] === p.c) || [])[0] || 'กำหนดเอง';
+const ledSame = () => ledApplied && ledApplied.m === led.m && (led.m === 'rainbow' || ledApplied.c === led.c);
+function ledTile() { $('tLed').textContent = ledApplied ? ledName(ledApplied) + ' · ' + ledApplied.br + '%' : 'ยังไม่ได้ตั้งค่า'; }
+function ledRender() {
+  const rb = led.m === 'rainbow', v = $('lpv'), pre = led.c === '#000000' || LP.some(x => x[1] === led.c);
+  v.className = rb ? 'rb' : ''; v.style.background = rb ? '' : led.c; v.style.boxShadow = rb ? '' : '0 0 40px 8px ' + led.c;
+  v.style.opacity = (.12 + .88 * led.br / 100).toFixed(2);
+  $('lname').textContent = ledName(led); $('lbv').textContent = led.br + '%'; $('lbr').value = led.br; $('lcol').value = led.c;
+  lsw.querySelectorAll('button').forEach(b => b.classList.toggle('on', !rb && b.dataset.c === led.c));
+  $('lcus').classList.toggle('on', !rb && !pre); $('lcus').style.background = !rb && !pre ? led.c : '';
+  $('lrb').classList.toggle('on', rb); $('loff').classList.toggle('on', !rb && led.c === '#000000');
+}
+function ledPayload() {
+  if (led.m === 'rainbow') return { m: 'rainbow', br: led.br };
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(led.c.substr(i, 2), 16));
+  return { m: 'solid', r, g, b, br: led.br };
+}
+function ledPub(retain) {
+  if (!client || !client.connected) return false;
+  ledOwn = Date.now(); client.publish('boat/led', JSON.stringify(ledPayload()), { retain: !!retain }); return true;
+}
+function ledIn(d) { // ค่าจากบอร์ด/เครื่องอื่น (รวมค่าล่าสุดที่ broker เก็บไว้)
+  if (!d || Date.now() - ledOwn < 1500) return;
+  led.m = d.m === 'rainbow' ? 'rainbow' : 'solid';
+  if (led.m === 'solid') led.c = '#' + [d.r, d.g, d.b].map(n => Math.max(0, Math.min(255, n | 0)).toString(16).padStart(2, '0')).join('');
+  led.br = Math.max(0, Math.min(100, num(d.br) ?? led.br));
+  ledApplied = { m: led.m, c: led.c, br: led.br }; ledRender(); ledTile();
+}
+$('lcol').oninput = e => { led.m = 'solid'; led.c = e.target.value; ledRender(); };
+$('lrb').onclick = () => { led.m = 'rainbow'; ledRender(); };
+$('loff').onclick = () => { led.m = 'solid'; led.c = '#000000'; ledRender(); };
+$('lbr').oninput = e => {
+  led.br = +e.target.value; ledRender();
+  if (ledSame()) { ledApplied.br = led.br; ledTile(); if (Date.now() - ledLast > 100) { ledLast = Date.now(); ledPub(false); } }
+};
+$('lbr').onchange = () => { if (ledSame()) ledPub(true); };
+$('lok').onclick = () => {
+  if (!ledPub(true)) { toast('ยังไม่เชื่อมต่อ'); return; }
+  ledApplied = { m: led.m, c: led.c, br: led.br }; ledTile(); toast('ส่งคำสั่งไฟ LED ไปที่บอร์ดแล้ว');
+};
+ledRender(); ledTile();
 </script>
 </body>
 </html>
