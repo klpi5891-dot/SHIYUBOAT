@@ -3,16 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)">
-<title>shiyuboat.pj</title>
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#070a12" media="(prefers-color-scheme:dark)">
+<title>เรือให้อาหารปลา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400..800&display=swap">
 <style>
-:root{--bg:#fff;--card:#fff;--tx:#262626;--mu:#737373;--bd:#dbdbdb;--btn:#efefef;--ac:#0095f6;--dn:#ed4956;--bl:#0095f6;--fld:#fafafa;--sh:0 2px 12px rgba(0,0,0,.12)}
+:root{--bg:#fff;--card:#fff;--tx:#262626;--mu:#737373;--bd:#dbdbdb;--btn:#efefef;--ac:#0095f6;--dn:#ed4956;--bl:#0095f6;--fld:#fafafa;--sh:0 2px 12px rgba(0,0,0,.12);
+--sans:Inter,"Noto Sans Thai",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Sukhumvit Set",Sarabun,sans-serif;
+--serif:Newsreader,"Noto Serif Thai",Georgia,"Times New Roman",serif}
 @media(prefers-color-scheme:dark){:root{--bg:#000;--card:#000;--tx:#fafafa;--mu:#a8a8a8;--bd:#262626;--btn:#363636;--fld:#121212;--sh:0 2px 12px rgba(0,0,0,.6)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0 auto;max-width:470px;min-height:100vh;padding:0 0 40px;color:var(--tx);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Thai",Prompt,sans-serif;background:var(--bg)}
+body{margin:0 auto;max-width:470px;min-height:100vh;padding:0 0 40px;color:var(--tx);font:15px/1.45 var(--sans);background:var(--bg)}
 h1{font-size:20px;margin:0;font-weight:700}h2{font-size:16px;margin:0 0 12px;font-weight:700}
-button,input{font:inherit;color:var(--tx)}
+h1,h2,.pcard b,.next b,.rtxt{font-family:var(--serif)}
+button,input{font:inherit;font-family:var(--sans);color:var(--tx)}
 button{background:var(--btn);border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
 button:active{opacity:.6}
 input{width:100%;background:var(--fld);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;margin-bottom:8px}
@@ -47,7 +56,7 @@ input:focus{outline:0;border-color:var(--mu)}
 .go:active{opacity:1}
 .go{position:absolute;inset:8%;border-radius:50%;border:0;padding:0;background:radial-gradient(circle at 50% 32%,#ffd92e,#f2b705 70%,#d99a00);box-shadow:0 0 0 3px #1c1c1c,0 4px 10px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
 .es-txt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:esccw 14s linear infinite}
-.es-txt textPath{font:800 19px Arial,Helvetica,sans-serif;fill:#141414}
+.es-txt textPath{font:800 19px var(--sans);fill:#141414}
 @keyframes esccw{to{transform:rotate(-360deg)}}
 .es-cap{position:absolute;inset:17%;pointer-events:none}
 .ring.drag .es-face{transition:none}
@@ -189,17 +198,127 @@ input:focus{outline:0;border-color:var(--mu)}
 @keyframes rotarr{0%,12%{opacity:0}28%,100%{opacity:1}}
 .rtxt{font-size:18px;font-weight:600}.rsub{font-size:13px;opacity:.7;margin-top:4px}
 </style>
+<style id="zzz">
+/* ZZZ-style skin, rounded edition: deep navy base, cyan signal colour, big radii, sliding cyan panel transition */
+:root{color-scheme:dark;--bg:#070a12;--card:#141c2e;--tx:#eef3fb;--mu:#8b96ad;--bd:#222b40;--btn:#18202f;--ac:#2ee6ff;--acr:46,230,255;--dn:#ff4b5c;--bl:#5b8cff;--fld:#0a0f1b;--ink:#03121a;--tp:#17b3e6;--sh:0 0 0 1px #000,0 8px 24px rgba(0,0,0,.7);--dots:radial-gradient(rgba(var(--acr),.07) 1px,transparent 1.3px) 0 0/12px 12px}
+body{background:var(--bg)}
+h1,h2{font-weight:800}
+h2::before,.dt::before{content:"";display:inline-block;width:7px;height:.95em;margin-right:10px;background:var(--ac);border-radius:4px;transform:skewX(-14deg);vertical-align:-.12em}
+.top{border-bottom:0}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ac)}
+.card{border-radius:26px;border:solid #000;border-width:2px 4px 8px 3px;background:var(--card)}
+.card .top{margin-bottom:12px}
+#goCtl,#add,#save,#clr,#back2,#rmimg,.chips button,.btn{border-radius:999px}
+button.pri,#goCtl{background:var(--ac);color:var(--ink);font-weight:800}
+#goCtl{letter-spacing:.08em;text-transform:uppercase}
+.chips button{color:var(--ac);background:var(--btn)}
+input{border-radius:14px;border:1px solid var(--bd)}
+input:focus{border-color:var(--ac)}
+.sw:focus{box-shadow:none}
+.pill{letter-spacing:.04em}.pill.ok{color:var(--ac)}
+.pill.ok::before{background:var(--ac)}
+.conn.on{color:var(--ink)}.conn.busy{color:var(--ac);border-color:var(--ac)}
+.next,.addbox,.m,.solar,.pedit,.mot div{border-radius:16px}
+.si{border-top:1px solid var(--bd)}
+.si .st b{font-style:italic;font-weight:800}
+.nx{border-radius:999px;color:var(--ink)}
+.log div{border-bottom:1px solid var(--bd)}
+.bar{border-radius:99px;height:10px;overflow:hidden}.bar i{border-radius:99px;position:relative}
+.drawer{border-radius:0 28px 28px 0;border-right:1px solid var(--bd);background:var(--bg)}
+#pageCtl{background:var(--bg)}
+.pav,.av{border-radius:50%;border:2px solid var(--ac);outline:0;box-shadow:none;background:var(--btn)}
+#toast{background:#0b1322;border:1px solid var(--bd);border-radius:16px}
+#pop{color:var(--ink);font-weight:700;border-radius:999px}
+.muh{border-radius:14px;background:var(--ink)}
+.trk{stroke:#1b2438}.arc{stroke:var(--ac)}
+.go{background:radial-gradient(circle at 50% 32%,#ffd92e,#f2b705 70%,#d99a00);box-shadow:0 0 0 3px #1c1c1c,0 4px 10px rgba(0,0,0,.35)}
+.es-txt{animation-duration:28s}
+.mot b{color:var(--ac);font-style:italic;font-weight:800}
+.pad button.on{color:var(--ink)}#kD.on{color:#fff}
+.thr-p{font-style:italic;font-weight:800}
+/* function window: slanted tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px;padding:6px 8px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:122px;padding:10px 4px;text-align:center;color:var(--tx);background:linear-gradient(160deg,rgba(var(--acr),.22),rgba(var(--acr),.04) 60%),var(--btn);border:4px solid #04070d;border-radius:22px;box-shadow:0 0 0 1px rgba(var(--acr),.25),0 6px 14px rgba(0,0,0,.45);transform:skewX(-14deg);transition:transform .15s}
+.tile>*{transform:skewX(14deg)}
+.tile .ti{font-size:26px;line-height:1}
+.tile b{font-size:12px;font-weight:800;line-height:1.25}
+.tile small{font-size:11px;font-weight:700;color:var(--ac)}
+.tile::after{content:"›";position:absolute;top:-12px;right:-6px;width:26px;height:26px;border-radius:50%;background:#fff;color:#04070d;display:grid;place-items:center;font-size:18px;font-weight:800;line-height:1;transform:skewX(14deg);box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.tile:active{transform:skewX(-14deg) scale(.96)}
+.tiles .tile:nth-child(6n+4),.tiles .tile:nth-child(6n+5),.tiles .tile:nth-child(6n+6){margin-left:12px;margin-right:-12px}
+.hint{display:flex;align-items:center;gap:12px;margin:0 12px 12px;padding:12px 14px;border-radius:18px;border:1px solid rgba(var(--acr),.45);background:rgba(var(--acr),.08)}
+.hint>div{flex:1;min-width:0}.hint b{display:block;font-weight:800}.hint small{color:var(--mu);font-size:13px}
+#toast{z-index:50}
+.pgt{font-size:17px;min-width:0}
+.bkb{border-radius:999px}
+.rng{display:flex;gap:6px}.rng button{padding:6px 10px;font-size:12px;border-radius:999px;background:var(--btn);color:var(--mu)}.rng button.on{background:var(--ac);color:var(--ink);font-weight:800}
+.chart svg{width:100%;height:auto;display:block}
+.chart .g{stroke:var(--bd);stroke-width:1}.chart text{fill:var(--mu);font-size:9px}
+.chart .c-in,.chart .c-out{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.chart .c-in{stroke:var(--ac)}.chart .c-out{stroke:#ffa24a}
+.nodata{padding:40px 10px;text-align:center;color:var(--mu);font-size:13px}
+.lg{display:flex;gap:16px;justify-content:center;font-size:12px;color:var(--mu);margin-top:8px}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.wlv{position:absolute;left:-70%;width:240%;height:300%;top:97%;transform-origin:50% 0;background:linear-gradient(180deg,var(--wc,#5a6478),var(--wd,#3b4558))}
+.wv{position:absolute;left:0;top:-13px;width:calc(100% + 120px);height:14px;--tw:120px;background:var(--wc,#5a6478);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7Q30-3 60 7T120 7V14H0Z'/%3E%3C/svg%3E") 0 0/120px 14px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7Q30-3 60 7T120 7V14H0Z'/%3E%3C/svg%3E") 0 0/120px 14px repeat-x;animation:wvm 4s linear infinite}
+.wv.w2{top:-17px;opacity:.45;animation-duration:6.5s;animation-direction:reverse}
+@keyframes wvm{to{transform:translateX(calc(var(--tw) * -1))}}
+.tp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:skewX(14deg);pointer-events:none;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.tp b{font-size:24px;font-weight:800;font-style:italic;font-variant-numeric:tabular-nums;color:#fff}.tp small{font-size:10px;color:#fff;opacity:.9}
+.bt{overflow:hidden}.bt::after{display:none}
+.bt .wv{height:8px;top:-7px;width:calc(100% + 60px);--tw:60px;-webkit-mask-size:60px 8px;mask-size:60px 8px}.bt .wv.w2{top:-9px}
+.fn{border:1px solid var(--bd);background:linear-gradient(180deg,rgba(var(--acr),.05),transparent 40%),#0e1422}
+#gtop,#gtop>.brand>div,#gtop>.hr,#gtop::after{transition:opacity .25s,background-color .25s}
+#gtop.fd,#gtop.fd>.brand>div,#gtop.fd>.hr,#gtop.fd::after{transition-duration:1.4s}
+#gtop.fd{background:transparent;pointer-events:none}
+#gtop.fd::after,#gtop.fd>.brand>div,#gtop.fd>.hr{opacity:0}
+#gtop.fd #menu{pointer-events:auto}
+.card>.top{position:static;background:transparent;padding:0 0 10px;margin-bottom:0}
+.card>.top::after{display:none}
+/* page transition: cyan slanted panel slides in from the right, darkens, exits left; black band carries the page name */
+#tx{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;--sk:12vh;--bh:max(22px,3.2vh)}
+#tx.on{display:block}
+#tx .p{position:absolute;top:0;bottom:0;left:calc(var(--sk) * -1);width:calc(100% + var(--sk) * 2);z-index:1;transform:translateX(100%)}
+#tx .h{position:absolute;left:0;right:0;height:calc(50% - var(--bh) / 2);overflow:hidden;background:repeating-linear-gradient(135deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px),var(--tp)}
+#tx .t{top:0;clip-path:polygon(var(--sk) 0,100% 0,calc(100% - var(--sk)) 100%,0 100%)}
+#tx .b{bottom:0;clip-path:polygon(0 0,calc(100% - var(--sk)) 0,100% 100%,var(--sk) 100%)}
+#tx .h::before{content:"";position:absolute;inset:0;background:rgba(2,28,52,.5)}
+#tx .t::before{clip-path:polygon(72% 0,100% 0,100% 100%,64% 100%)}
+#tx .b::before{clip-path:polygon(64% 0,100% 0,100% 100%,72% 100%)}
+#tx .h::after{content:"";position:absolute;inset:0;background:#000;opacity:0}
+#tx .band{position:absolute;left:0;right:0;top:50%;height:var(--bh);margin-top:calc(var(--bh) / -2);z-index:2;background:#000;display:flex;align-items:center;justify-content:center;transform:scaleX(0)}
+#tx .band span{font:italic 800 10px var(--sans);letter-spacing:.9em;margin-right:-.9em;color:#fff;white-space:nowrap}
+#tx .cap{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:600 8px var(--sans);letter-spacing:.2em;color:rgba(0,0,0,.5)}
+@keyframes pin{from{transform:translateX(100%)}to{transform:none}}
+@keyframes pout{from{transform:none}to{transform:translateX(-100%)}}
+@keyframes bin{from{transform:scaleX(0)}to{transform:none}}
+@keyframes bout{from{transform:none}to{transform:scaleY(0)}}
+@keyframes shd{from{opacity:0}to{opacity:.4}}
+@keyframes shd2{from{opacity:.4}to{opacity:.65}}
+#tx.in .p{animation:pin .22s .05s cubic-bezier(.5,0,.2,1) both}
+#tx.out .p{animation:pout .34s cubic-bezier(.7,0,.3,1) both}
+#tx.in .band{animation:bin .1s both}
+#tx.out .band{animation:bout .16s .2s both}
+#tx.in .h::after{animation:shd .12s .27s both}
+#tx.out .h::after{animation:shd2 .34s both}
+@keyframes cardin{from{opacity:0;transform:translateX(36px)}}
+@keyframes fadein{from{opacity:0}}
+.pg-in>.top,.pg-in>.card{animation:cardin .4s cubic-bezier(.2,.8,.2,1) backwards}
+.pg-in>:nth-child(2){animation-delay:60ms}.pg-in>:nth-child(3){animation-delay:120ms}
+#pageCtl.pg-in{animation:fadein .35s backwards}
+@media(prefers-reduced-motion:reduce){#tx{display:none!important}.pg-in>*,#pageCtl.pg-in{animation:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff4b8"/><stop offset=".3" stop-color="#ffcf33"/><stop offset=".62" stop-color="#ff7a00"/><stop offset=".9" stop-color="#e11d00"/><stop offset="1" stop-color="#e11d00" stop-opacity="0"/></linearGradient><symbol id="flm" viewBox="0 0 100 130"><path d="M50 2C57 30 88 48 88 84C88 112 70 128 50 128C30 128 12 112 12 84C12 58 34 44 41 22C44 33 47 39 50 43C51 30 48 14 50 2Z" fill="url(#fg)"/><path d="M50 62C58 78 70 86 70 102C70 118 61 126 50 126C39 126 30 118 30 102C30 88 42 80 50 62Z" fill="#fffbe0" opacity=".85"/></symbol><path id="esp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs></svg>
 <div id="toast"></div>
 <div id="pop"></div>
 
-<div id="pageMain">
-  <div class="top">
+  <div id="gtop" class="top">
     <div class="brand"><button id="menu" class="mbtn" aria-label="เมนู"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div style="min-width:0"><h1 id="bname">เรือให้อาหารปลา</h1><span id="boat" class="pill">เรือ: ไม่ทราบสถานะ</span></div></div>
     <div class="hr"><div class="cwrap"><button id="bell" class="bell" aria-label="ประวัติ"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="dot"></i></button><span class="lb">ประวัติ</span></div><div class="cwrap"><button class="conn off" aria-label="เชื่อมต่อ"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></button><span class="cl">ยังไม่เชื่อมต่อ</span></div></div>
   </div>
+
+<div id="pageMain">
+  <div id="setupHint" class="hint" style="display:none"><div><b>ต้องตั้งค่าก่อนจึงจะใช้งานได้</b><small>ใส่ข้อมูลเชื่อมต่อ EMQX ในเมนู › โปรไฟล์</small></div><button id="hintGo" class="pri">ตั้งค่า</button></div>
 
   <div class="card">
     <div class="feedwrap"><div id="ring" class="ring">
@@ -218,18 +337,13 @@ input:focus{outline:0;border-color:var(--mu)}
     <div class="glow"><button id="goCtl">Control</button></div>
   </div>
 
-  <div class="card">
-    <div class="sh"><h2>ตั้งเวลาให้อาหาร</h2><span id="schCnt" class="pill">0 รายการ</span></div>
-    <div class="next"><span class="ni">⏰</span><div><b id="nextT">ยังไม่มีรอบที่เปิดใช้งาน</b><small id="nextS"></small></div></div>
-    <div class="addbox">
-      <div class="ab-t">เพิ่มรอบใหม่</div>
-      <input id="t" type="time" value="08:00" aria-label="เวลาให้อาหาร">
-      <input id="d" type="number" inputmode="decimal" min="1" max="60" placeholder="โปรดใส่ระยะเวลาที่จะเปิด (วินาที)" aria-label="ระยะเวลาที่จะเปิด (วินาที)">
-      <div id="chips" class="chips"><button data-s="3">3 วิ</button><button data-s="5">5 วิ</button><button data-s="10">10 วิ</button><button data-s="30">30 วิ</button></div>
-      <button id="add" class="pri" style="width:100%">+ เพิ่มรอบให้อาหาร</button>
+  <div class="card fn">
+    <div class="sh"><h2>ฟังก์ชัน</h2></div>
+    <div class="tiles">
+      <button class="tile" data-go="sch"><span class="ti">⏰</span><b>ตั้งเวลา</b><small id="tSch">0 รายการ</small></button>
+      <button class="tile" data-go="sol"><span class="ti">☀️</span><b>ระดับพลังงานโซล่าเซลล์</b><small id="tSol">ยังไม่มีข้อมูล</small></button>
+      <div class="tile bt" id="batTile"><div id="wlv" class="wlv"><i class="wv"></i><i class="wv w2"></i></div><div class="tp"><b id="bPct">--</b><small>แบตเตอรี่</small></div></div>
     </div>
-    <div class="lh">รายการทั้งหมด</div>
-    <div id="list"></div>
   </div>
 
 </div>
@@ -242,7 +356,7 @@ input:focus{outline:0;border-color:var(--mu)}
     <button id="kL" data-k="left" aria-label="เลี้ยวซ้าย"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button id="kR" data-k="right" aria-label="เลี้ยวขวา"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
-  <div class="gauge" id="gauge"><svg viewBox="0 0 200 200" aria-label="RPM มอเตอร์"><defs><radialGradient id="gbg" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#2b2e34"/><stop offset="1" stop-color="#090a0c"/></radialGradient></defs><circle cx="100" cy="100" r="98" fill="url(#gbg)" stroke="#d9dde2" stroke-opacity=".55" stroke-width="2"/><circle cx="100" cy="100" r="50" fill="none" stroke="#fff" stroke-opacity=".08"/><g id="gTicks"></g><text id="gGear" x="100" y="150" text-anchor="middle" fill="#fff" font-size="34" font-weight="800" font-style="italic" font-family="Arial Narrow,Roboto Condensed,Arial,sans-serif">N</text><text id="gRpm" x="100" y="167" text-anchor="middle" fill="#eee" font-size="15" font-weight="700" font-style="italic" font-family="Arial Narrow,Roboto Condensed,Arial,sans-serif">0</text><text id="gPct" x="100" y="179" text-anchor="middle" fill="#8b8f96" font-size="8.5" letter-spacing="1">RPM · 0%</text></svg><div id="gNeedle" class="nd"><i class="mb"></i><i class="trl"></i><div class="nj"><div class="nk"><i class="ng"></i><i class="nl"></i><i class="nt"></i></div></div></div><i class="hub"></i></div>
+  <div class="gauge" id="gauge"><svg viewBox="0 0 200 200" aria-label="RPM มอเตอร์"><defs><radialGradient id="gbg" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#2b2e34"/><stop offset="1" stop-color="#090a0c"/></radialGradient></defs><circle cx="100" cy="100" r="98" fill="url(#gbg)" stroke="#d9dde2" stroke-opacity=".55" stroke-width="2"/><circle cx="100" cy="100" r="50" fill="none" stroke="#fff" stroke-opacity=".08"/><g id="gTicks"></g><text id="gGear" x="100" y="150" text-anchor="middle" fill="#fff" font-size="34" font-weight="800" font-style="italic" font-family="Inter,Noto Sans Thai,sans-serif">N</text><text id="gRpm" x="100" y="167" text-anchor="middle" fill="#eee" font-size="15" font-weight="700" font-style="italic" font-family="Inter,Noto Sans Thai,sans-serif">0</text><text id="gPct" x="100" y="179" text-anchor="middle" fill="#8b8f96" font-size="8.5" letter-spacing="1">RPM · 0%</text></svg><div id="gNeedle" class="nd"><i class="mb"></i><i class="trl"></i><div class="nj"><div class="nk"><i class="ng"></i><i class="nl"></i><i class="nt"></i></div></div></div><i class="hub"></i></div>
   <div class="pad cr2">
     <button id="kD" data-k="down" aria-label="ถอยหลัง"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
     <div class="thr-wrap" id="thrWrap"><div id="fire" class="fire"></div><button id="kU" data-k="up" aria-label="เดินหน้า (ลากขึ้นลงเพื่อเลือกความเร็ว)"><i class="thr-fill"></i><span id="thrP" class="thr-p">50%</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg><span class="thr-h">ลากขึ้นเพื่อเร่ง</span></button></div>
@@ -256,6 +370,40 @@ input:focus{outline:0;border-color:var(--mu)}
   </div>
 </div>
 
+<div id="pageSch" style="display:none">
+  <div class="card">
+    <div class="top"><button class="bkb" data-back>&larr; กลับ</button><h1>ตั้งเวลาให้อาหาร</h1><span id="schCnt" class="pill">0 รายการ</span></div>
+    <div class="next"><span class="ni">⏰</span><div><b id="nextT">ยังไม่มีรอบที่เปิดใช้งาน</b><small id="nextS"></small></div></div>
+    <div class="addbox">
+      <div class="ab-t">เพิ่มรอบใหม่</div>
+      <input id="t" type="time" value="08:00" aria-label="เวลาให้อาหาร">
+      <input id="d" type="number" inputmode="decimal" min="1" max="60" placeholder="โปรดใส่ระยะเวลาที่จะเปิด (วินาที)" aria-label="ระยะเวลาที่จะเปิด (วินาที)">
+      <div id="chips" class="chips"><button data-s="3">3 วิ</button><button data-s="5">5 วิ</button><button data-s="10">10 วิ</button><button data-s="30">30 วิ</button></div>
+      <button id="add" class="pri" style="width:100%">+ เพิ่มรอบให้อาหาร</button>
+    </div>
+    <div class="lh">รายการทั้งหมด</div>
+    <div id="list"></div>
+  </div>
+</div>
+<div id="pageSol" style="display:none">
+  <div class="card">
+    <div class="top"><button class="bkb" data-back>&larr; กลับ</button><h1>ระดับพลังงานโซล่าเซลล์</h1><span></span></div>
+    <div class="solar">
+    <div class="batrow"><span>ระดับแบตเตอรี่</span><b id="sPct" class="unk">unknown</b></div>
+    <div class="bar"><i id="sBar"></i></div>
+    <div class="g2">
+      <div class="m"><span>Input (ผลิตจากโซลาร์)</span><b id="sIn" class="unk">unknown</b><small id="sInD"></small></div>
+      <div class="m"><span>Output (ใช้งาน)</span><b id="sOut" class="unk">unknown</b><small id="sOutD"></small></div>
+    </div>
+    <div class="m"><span>สถานะ</span><b id="sNet" class="unk">unknown</b></div>
+  </div>
+  </div>
+  <div class="card">
+    <div class="sh"><h2>กราฟกำลังไฟ (W)</h2><div id="rng" class="rng"><button data-m="15">15 นาที</button><button data-m="60" class="on">1 ชม.</button><button data-m="360">6 ชม.</button></div></div>
+    <div id="solChart" class="chart"></div>
+    <div class="lg"><span><i style="background:var(--ac)"></i>Input (โซลาร์)</span><span><i style="background:#ffa24a"></i>Output (ใช้งาน)</span></div>
+  </div>
+</div>
 <div id="scrim" class="scrim"></div>
 <aside id="drawer" class="drawer">
   <div class="dtop"><h2 style="margin:0">เมนู</h2><button id="dclose" class="x" aria-label="ปิด" style="color:var(--tx)">✕</button></div>
@@ -270,23 +418,13 @@ input:focus{outline:0;border-color:var(--mu)}
     <input id="file" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
     <label class="lbl" for="pname">ชื่อเรือ</label>
     <input id="pname" maxlength="30" placeholder="เรือให้อาหารปลา">
-    <label class="lbl">การเชื่อมต่อ (HiveMQ Cloud)</label>
-    <input id="host" placeholder="xxxxxxxx.s1.eu.hivemq.cloud">
+    <label class="lbl">การเชื่อมต่อ (EMQX)</label>
+    <input id="host" placeholder="xxxxxxxx.emqxsl.com">
     <input id="user" placeholder="MQTT username" autocomplete="off">
     <input id="pass" type="password" placeholder="MQTT password" autocomplete="off">
     <button id="save" class="pri" style="width:100%;margin-top:4px">บันทึก</button>
   </div>
 
-  <div class="dt">☀️ การผลิตกระแสไฟฟ้าของโซลาร์เซลล์</div>
-  <div class="solar">
-    <div class="batrow"><span>ระดับแบตเตอรี่</span><b id="sPct" class="unk">unknown</b></div>
-    <div class="bar"><i id="sBar"></i></div>
-    <div class="g2">
-      <div class="m"><span>Input (ผลิตจากโซลาร์)</span><b id="sIn" class="unk">unknown</b><small id="sInD"></small></div>
-      <div class="m"><span>Output (ใช้งาน)</span><b id="sOut" class="unk">unknown</b><small id="sOutD"></small></div>
-    </div>
-    <div class="m"><span>สถานะ</span><b id="sNet" class="unk">unknown</b></div>
-  </div>
 </aside>
 
 <div id="rot" class="rot">
@@ -334,7 +472,7 @@ function setConn(st) {
 }
 $$('.conn').forEach(b => b.onclick = () => {
   if (client && (client.connected || client.reconnecting)) { client.end(true); setConn('off'); return; }
-  if (!cfg.host) { showPage('main'); toast('กรอกตั้งค่า HiveMQ ในโปรไฟล์ก่อน'); openProf(); return; }
+  if (!cfg.host) { showPage('main'); toast('ต้องตั้งค่าก่อนจึงจะใช้งานได้ — เปิดเมนู › โปรไฟล์'); showSetupHint(); return; }
   connect();
 });
 
@@ -478,25 +616,52 @@ function send(cmd) {
   toast('ยังไม่เชื่อมต่อ'); return false;
 }
 
+// ล้างโฮสต์ที่วางมาผิดรูป เช่น https://xxx.emqxsl.com:8883/ แล้วเลือกพอร์ต WebSocket ให้ตรงกับโบรกเกอร์
+// (EMQX = WSS พอร์ต 8084) พิมพ์ host:พอร์ต เองได้ถ้าโบรกเกอร์ใช้พอร์ตอื่น
+function parseBroker(h) {
+  let x = String(h || '').trim().replace(/^[a-z][a-z0-9+.-]*:\/\//i, '').replace(/[\/?#].*$/, '');
+  const m = x.match(/^(.*):(\d+)$/); let port = m ? +m[2] : 0; if (m) x = m[1];
+  const custom = port && port !== 8883 && port !== 1883; // 8883/1883 เป็นพอร์ต MQTT ธรรมดา เบราว์เซอร์ใช้ไม่ได้
+  if (!custom) port = 8084;
+  return { host: x, port, custom };
+}
+const normHost = h => { const b = parseBroker(h); return b.host + (b.custom ? ':' + b.port : ''); };
+function explainErr(e) {
+  const m = String((e && e.message) || e || '');
+  if (/not authori[sz]ed|bad user|bad username|password|identifier rejected|code:? ?[45]\b/i.test(m)) return 'ชื่อผู้ใช้หรือรหัสผ่าน MQTT ไม่ถูกต้อง (หรือผู้ใช้ไม่มีสิทธิ์)';
+  return 'ต่อโบรกเกอร์ไม่ได้ (' + (m || 'ไม่ทราบสาเหตุ') + ')';
+}
 function connect() {
   if (!cfg.host) { setConn('off'); return; }
+  if (typeof mqtt === 'undefined') { setConn('off'); toast('โหลดตัวเชื่อมต่อ MQTT ไม่ได้ ตรวจอินเทอร์เน็ตแล้วรีเฟรชหน้า'); return; }
   if (client) client.end(true);
   setConn('busy');
-  const c = client = mqtt.connect('wss://' + cfg.host + ':8884/mqtt', {
-    username: cfg.user, password: cfg.pass, reconnectPeriod: 3000,
+  const bk = parseBroker(cfg.host); let fails = 0, authBad = false;
+  const c = client = mqtt.connect('wss://' + bk.host + ':' + bk.port + '/mqtt', { // WebSocket + TLS เส้นทาง /mqtt
+    username: cfg.user, password: cfg.pass, reconnectPeriod: 3000, connectTimeout: 10000, keepalive: 30, clean: true,
     clientId: 'app-' + Math.random().toString(16).slice(2, 8)
   });
-  c.on('connect', () => { if (c !== client) return; setConn('on'); c.subscribe(['boat/state', 'boat/sched', 'boat/event', 'boat/solar']); });
+  c.on('connect', () => {
+    if (c !== client) return;
+    fails = 0; setConn('on');
+    c.subscribe(['boat/state', 'boat/sched', 'boat/event', 'boat/solar'], (err, granted) => {
+      if (err || (granted && granted.some(g => g.qos === 128))) toast('โบรกเกอร์ไม่อนุญาตให้ติดตามหัวข้อ boat/* ตรวจว่าผู้ใช้มีสิทธิ์ Publish and Subscribe');
+    });
+  });
   c.on('reconnect', () => { if (c === client) setConn('busy'); });
   c.on('close', () => {
     if (c !== client) return;
     setConn('off'); boatOpen = false; solar = null; renderSolar();
     $('boat').textContent = 'เรือ: ไม่ทราบสถานะ'; $('boat').className = 'pill'; upd();
+    if (!authBad && ++fails === 3) toast('ยังต่อโบรกเกอร์ไม่ได้ ตรวจที่อยู่โบรกเกอร์ (Address) และอินเทอร์เน็ต');
   });
-  c.on('error', e => addLog('ผิดพลาด: ' + e.message, true));
+  c.on('error', e => {
+    const msg = explainErr(e); addLog('ผิดพลาด: ' + msg, true);
+    if (c === client && msg.startsWith('ชื่อผู้ใช้')) { authBad = true; toast(msg); c.end(true); setConn('off'); } // รหัสผิด: หยุดลองซ้ำ
+  });
   c.on('message', (topic, msg) => {
     let d; try { d = JSON.parse(msg.toString()); } catch (e) { return; }
-    if (topic === 'boat/solar') { solar = d; solarAt = Date.now(); renderSolar(); }
+    if (topic === 'boat/solar') { solar = d; solarAt = Date.now(); renderSolar(); pushHist(); }
     else if (topic === 'boat/state') setBoat(d);
     else if (topic === 'boat/sched') { sched = Array.isArray(d) ? d : []; renderList(); }
     else if (topic === 'boat/event') {
@@ -533,12 +698,15 @@ function renderSolar() {
     net = Math.abs(n) < 0.5 ? 'สมดุล' : n > 0 ? 'กำลังชาร์จ +' + n.toFixed(1) + ' W' : 'ใช้พลังงานจากแบตเตอรี่ ' + n.toFixed(1) + ' W';
   }
   setU('sNet', net);
+  solCur = { pct, inW, outW };
+  const ts = $('tSol'); if (ts) ts.textContent = inW == null ? 'ยังไม่มีข้อมูล' : '+' + inW.toFixed(1) + ' W';
+  updBat(pct); if (curPage === 'sol') drawSolChart();
 }
 setInterval(renderSolar, 5000);
 
 // ---- โปรไฟล์เรือ (รูป / ชื่อ / ตั้งค่าการเชื่อมต่อ) ----
 let prof = {}; try { prof = JSON.parse(localStorage.getItem('prof') || '{}'); } catch (e) {}
-function persistProf() { try { localStorage.setItem('prof', JSON.stringify(prof)); } catch (e) { toast('บันทึกรูปลงเครื่องไม่ได้'); } }
+function persistProf() { try { localStorage.setItem('prof', JSON.stringify(prof)); } catch (e) { toast('บันทึกรูปลงเครื่องไม่ได้'); } idbSet('prof', prof).catch(() => {}); }
 function setAv(el, img) {
   el.textContent = '';
   if (img) { const i = new Image(); i.alt = ''; i.src = img; el.append(i); } else el.textContent = '🚤';
@@ -552,7 +720,7 @@ function fillProf() {
   $('host').value = cfg.host || ''; $('user').value = cfg.user || ''; $('pass').value = cfg.pass || '';
 }
 function openMenu() { $('drawer').classList.add('open'); $('scrim').classList.add('show'); }
-function closeMenu() { $('drawer').classList.remove('open'); $('scrim').classList.remove('show'); }
+function closeMenu() { $('drawer').classList.remove('open'); $('scrim').classList.remove('show'); fdShow(); }
 function toggleEdit(on) {
   const e = $('pedit'), open = on === undefined ? !e.classList.contains('open') : on;
   if (open) fillProf();
@@ -582,12 +750,13 @@ $('file').onchange = e => {
 };
 $('save').onclick = () => {
   prof.name = $('pname').value.trim(); persistProf(); renderProf();
-  const h = $('host').value.trim(), u = $('user').value.trim(), pw = $('pass').value;
+  const h = normHost($('host').value), u = $('user').value.trim(), pw = $('pass').value;
+  $('host').value = h; // แสดงค่าที่ล้างแล้ว
   const changed = h !== cfg.host || u !== cfg.user || pw !== cfg.pass;
   cfg.host = h; cfg.user = u; cfg.pass = pw;
   try { localStorage.setItem('cfg', JSON.stringify(cfg)); } catch (e) {}
   try { Notification.requestPermission(); } catch (e) {}
-  toggleEdit(false); toast('บันทึกแล้ว');
+  toggleEdit(false); saveCheck();
   if (changed || !(client && client.connected)) connect();
 };
 // เชื่อมช่องเวลาที่จะเปิดของปุ่มเปิด กับช่องของตารางเวลา ให้ค่าตรงกันตลอด
@@ -633,7 +802,7 @@ function buildGauge() { // หน้าปัดสไตล์ Forza: สเก
   for (let v = 0; v <= MAX_RPM; v += 500) {
     const a = A(v), big = v % 1000 === 0, red = v >= MAX_RPM * .8, [x1, y1] = P(a, 93), [x2, y2] = P(a, big ? 81 : 87);
     h += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (red ? '#ff4a3d' : '#f2f2f2') + '" stroke-width="' + (big ? 3 : 1.3) + '"/>';
-    if (big) { const [tx, ty] = P(a, 68); h += '<text x="' + tx + '" y="' + (ty + 5) + '" text-anchor="middle" fill="' + (red ? '#ff6b5e' : '#fff') + '" font-size="14" font-weight="700" font-style="italic" font-family="Arial Narrow,Roboto Condensed,Arial,sans-serif">' + v / 1000 + '</text>'; }
+    if (big) { const [tx, ty] = P(a, 68); h += '<text x="' + tx + '" y="' + (ty + 5) + '" text-anchor="middle" fill="' + (red ? '#ff6b5e' : '#fff') + '" font-size="14" font-weight="700" font-style="italic" font-family="Inter,Noto Sans Thai,sans-serif">' + v / 1000 + '</text>'; }
   }
   const [a1, b1] = P(A(MAX_RPM * .8), 96.5), [a2, b2] = P(135, 96.5);
   h += '<path class="redarc" d="M' + a1 + ' ' + b1 + 'A96.5 96.5 0 0 1 ' + a2 + ' ' + b2 + '" stroke="#ff3b30" stroke-width="3" fill="none"/>';
@@ -756,7 +925,7 @@ $$('.pad button').forEach(b => {
 setInterval(() => { if (keys.up || keys.down || keys.left || keys.right) pushDrive(true); }, 250);
 window.addEventListener('blur', stopAll);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); });
-function showPage(p) {
+function showPageNow(p) {
   stopAll();
   if (p !== 'ctl') { hideRotHint(); $('muh').classList.remove('show'); }
   $('pageMain').style.display = p === 'main' ? '' : 'none';
@@ -764,7 +933,30 @@ function showPage(p) {
   if (p === 'ctl') ctlScale();
   $('pageLog').style.display = p === 'log' ? '' : 'none';
   if (p === 'log') { clearTimeout(popT); $('pop').classList.remove('show'); $('bell').classList.remove('ring', 'unread'); }
+  ['sch', 'sol'].forEach(k => { $('page' + k[0].toUpperCase() + k.slice(1)).style.display = p === k ? '' : 'none'; });
+  if (p === 'main') batStart(); else batStop();
+  if (p === 'sol') drawSolChart();
+  $('gtop').style.display = p === 'ctl' ? 'none' : ''; fdPage = p; fdShow();
   window.scrollTo(0, 0);
+}
+// ---- เปลี่ยนหน้าแบบแผ่นเฉียงกวาดผ่านจอ (สไตล์ ZZZ) ----
+var curPage = 'main', txBusy = false, txTarget = 'main';
+(function () { const t = document.createElement('div'); t.id = 'tx'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = '<div class="p"><div class="h t"></div><div class="h b"></div><div class="cap"></div></div><div class="band"><span></span></div>'; t.querySelector('.cap').textContent = document.title; document.body.appendChild(t); })();
+var TXL = { main: 'HOME', ctl: 'BOAT CONTROL', log: 'ACTIVITY LOG', sch: 'SCHEDULE', sol: 'SOLAR POWER' }, PGID = { main: 'pageMain', ctl: 'pageCtl', log: 'pageLog', sch: 'pageSch', sol: 'pageSol' };
+function showPage(p) {
+  const tx = document.getElementById('tx');
+  if (txBusy) { txTarget = p; return; }
+  if (!tx || p === curPage || matchMedia('(prefers-reduced-motion:reduce)').matches) { showPageNow(p); curPage = p; return; }
+  const sp = tx.querySelector('.band span');
+  txBusy = true; txTarget = p; sp.textContent = TXL[p] || ''; tx.className = 'on in';
+  setTimeout(() => {
+    showPageNow(txTarget); curPage = txTarget; sp.textContent = TXL[curPage] || '';
+    const pg = $(PGID[curPage]);
+    setTimeout(() => {
+      pg.classList.add('pg-in'); tx.className = 'on out';
+      setTimeout(() => { tx.className = ''; txBusy = false; pg.classList.remove('pg-in'); }, 360);
+    }, 115);
+  }, 285);
 }
 let rotT;
 function showRotHint() {
@@ -785,7 +977,86 @@ $('clr').onclick = () => { $('log').textContent = 'ยังไม่มีเ�
 
 document.addEventListener('animationend', e => { if (e.animationName === 'shakeb') e.target.classList.remove('shk'); }, true);
 
-esApply(); renderList(); upd(); renderProf(); renderSolar(); connect(); if (!cfg.host) openProf();
+esApply(); renderList(); upd(); renderProf(); renderSolar(); connect(); showSetupHint();
+// ---- หน้าย่อย (ตั้งเวลา / โซลาร์ / แบตเตอรี่) + ข้อความแนะนำให้ตั้งค่า ----
+function showSetupHint() { const h = $('setupHint'); if (h) h.style.display = cfg.host ? 'none' : ''; }
+document.querySelectorAll('.tile[data-go]').forEach(b => b.onclick = () => showPage(b.dataset.go));
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => showPage('main'));
+$('hintGo').onclick = openProf;
+$('save').addEventListener('click', () => setTimeout(showSetupHint, 60));
+function mirror(src, dst, f) { const u = () => { dst.textContent = f(src.textContent.trim()); }; new MutationObserver(u).observe(src, { childList: true, characterData: true, subtree: true }); u(); }
+mirror($('schCnt'), $('tSch'), t => t);
+
+// ---- ประวัติโซลาร์ + กราฟ ----
+var hist = []; try { hist = JSON.parse(localStorage.getItem('solHist') || '[]').filter(h => Date.now() - h.t < 864e5); } catch (e) { hist = []; }
+var solCur = null, solRng = 60, lastSave = 0;
+function pushHist() {
+  if (!solCur || (solCur.inW == null && solCur.outW == null && solCur.pct == null)) return;
+  const now = Date.now(); if (hist.length && now - hist[hist.length - 1].t < 5000) return;
+  hist.push({ t: now, p: solCur.pct, i: solCur.inW, o: solCur.outW });
+  if (hist.length > 1500) hist.splice(0, hist.length - 1500);
+  if (now - lastSave > 30000) { lastSave = now; try { localStorage.setItem('solHist', JSON.stringify(hist)); } catch (e) {} }
+  if (curPage === 'sol') drawSolChart();
+}
+function drawSolChart() {
+  const box = $('solChart'); if (!box) return;
+  const now = Date.now(), t0 = now - solRng * 60000, pts = (hist || []).filter(h => h.t >= t0);
+  if (pts.length < 2) { box.innerHTML = '<div class="nodata">ยังไม่มีข้อมูลพอสำหรับกราฟ — รอข้อมูลจากเรือ</div>'; return; }
+  const W = 340, H = 180, L = 36, R = 8, T = 12, B = 22;
+  const mx = Math.max(1, ...pts.map(p => Math.max(p.i || 0, p.o || 0))), mg = Math.pow(10, Math.floor(Math.log10(mx)));
+  const y1 = [1, 2, 5, 10].map(k => k * mg).find(v => v >= mx);
+  const X = t => L + (t - t0) / (now - t0) * (W - L - R), Y = v => T + (1 - v / y1) * (H - T - B);
+  const path = k => { let d = '', pen = false; pts.forEach(p => { const v = p[k]; if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; }); return d; };
+  const tf = t => new Date(t).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+  let g = '<text x="2" y="9">W</text>';
+  for (let i = 0; i <= 4; i++) { const y = Y(y1 * i / 4); g += `<line class="g" x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text x="${L - 5}" y="${(y + 3).toFixed(1)}" text-anchor="end">${+(y1 * i / 4).toFixed(1)}</text>`; }
+  g += [0, .5, 1].map(f => `<text x="${L + f * (W - L - R)}" y="${H - 6}" text-anchor="${f === 0 ? 'start' : f === 1 ? 'end' : 'middle'}">${tf(t0 + f * (now - t0))}</text>`).join('');
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}<path class="c-out" d="${path('o')}"/><path class="c-in" d="${path('i')}"/></svg>`;
+}
+$('rng').onclick = e => { const b = e.target.closest('button'); if (!b) return; solRng = +b.dataset.m; [...$('rng').children].forEach(c => c.classList.toggle('on', c === b)); drawSolChart(); };
+
+// ---- แบตเตอรี่: น้ำในช่องเอียง สีไล่เฉดตามระดับ และเอียงตามโทรศัพท์ ----
+var batT = null, batD = 0, batA = 0, batV = 0, batTilt = 0, batRaf = 0, batOri = false;
+// 0–30% แดง → 40% เหลือง (ไล่เฉด 30–40) · 40–70% เหลือง → 80% เขียว (ไล่เฉด 70–80) · 80–100% เขียว
+function batHue(p) { return p <= 30 ? -4 : p < 40 ? -4 + (p - 30) * 5.2 : p <= 70 ? 48 : p < 80 ? 48 + (p - 70) * 9.2 : 140; }
+function batCol(p, l) { return 'hsl(' + batHue(p).toFixed(1) + ' 90% ' + (l || 55) + '%)'; }
+function updBat(p) { batT = p; }
+function batFrame(t) {
+  batRaf = requestAnimationFrame(batFrame);
+  const p = batT, tg = p == null ? 0 : Math.max(0, Math.min(100, p));
+  batD += (tg - batD) * 0.05;
+  batV += ((-batTilt + Math.sin(t / 1100) * 1.6 + Math.sin(t / 470) * 0.7) - batA) * 0.05; batV *= 0.9; batA += batV;
+  const w = $('wlv');
+  w.style.top = (97 - batD * 0.92) + '%'; w.style.transform = 'rotate(' + batA.toFixed(2) + 'deg)';
+  w.style.setProperty('--wc', p == null ? '#5a6478' : batCol(batD, 55)); w.style.setProperty('--wd', p == null ? '#3b4558' : batCol(batD, 36));
+  $('bPct').textContent = p == null ? '--' : Math.round(batD) + '%';
+}
+function batStart() { if (!batRaf) batRaf = requestAnimationFrame(batFrame); }
+function batStop() { cancelAnimationFrame(batRaf); batRaf = 0; }
+addEventListener('deviceorientation', e => { if (e.gamma == null) return; batOri = true; batTilt = screen.orientation && Math.abs(screen.orientation.angle) === 90 ? 0 : Math.max(-55, Math.min(55, e.gamma)); });
+$('batTile').onclick = () => { if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function' && !batOri) DeviceOrientationEvent.requestPermission().catch(() => {}); };
+batStart();
+// ---- แถบบนสุด: หน้าตั้งเวลา/โซลาร์ จางเหลือแค่ปุ่ม 3 ขีดเมื่อไม่แตะ 3 วินาที ----
+var fdT = 0, fdPage = 'main';
+function fdShow() {
+  const g = $('gtop'); if (!g) return;
+  g.classList.remove('fd'); clearTimeout(fdT);
+  fdT = setTimeout(() => { if ((fdPage === 'sch' || fdPage === 'sol') && !$('drawer').classList.contains('open')) g.classList.add('fd'); }, 3000);
+}
+document.addEventListener('pointerdown', fdShow, true);
+// ---- เก็บค่าตั้งค่าให้แน่นอนขึ้น: localStorage + IndexedDB สำรอง + ขอพื้นที่แบบถาวร + แจ้งเตือนถ้าเก็บไม่ได้ ----
+function idb() { return new Promise((res, rej) => { try { const r = indexedDB.open('fishfeeder', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); }
+function idbSet(k, v) { return idb().then(d => new Promise((res, rej) => { const t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(true); t.onerror = () => rej(t.error); })); }
+function idbGet(k) { return idb().then(d => new Promise((res, rej) => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); })); }
+function saveCheck() {
+  let ls = false; try { ls = localStorage.getItem('cfg') === JSON.stringify(cfg); } catch (e) {}
+  idbSet('cfg', cfg).then(() => true, () => false).then(ok => {
+    toast(ls || ok ? 'บันทึกแล้ว' : 'บันทึกไม่สำเร็จ — เบราว์เซอร์นี้เก็บข้อมูลไม่ได้ ลองเปิดผ่านลิงก์เว็บ https ในเบราว์เซอร์ปกติ (ไม่ใช่โหมดไม่ระบุตัวตน หรือเปิดจากไฟล์ในเครื่อง)');
+  });
+}
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+idbGet('cfg').then(c => { if (c && c.host && !cfg.host) { cfg = c; try { localStorage.setItem('cfg', JSON.stringify(cfg)); } catch (e) {} showSetupHint(); connect(); } }).catch(() => {});
+idbGet('prof').then(p => { if (p && (p.name || p.img) && !prof.name && !prof.img) { prof = p; renderProf(); } }).catch(() => {});
 </script>
 </body>
 </html>
